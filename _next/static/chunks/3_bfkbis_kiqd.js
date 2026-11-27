@@ -896,16 +896,15 @@ void main(){
 /* Phones: the bar carries the title and sits below the Dynamic Island (installed app draws under the status bar). */
 .gd-app .lg-brand strong.lg-hero { display: none; }
 @media (max-width: 760px) {
-  .gd-app.ld-liquid .gd-surround { padding-top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 20px); }
+  /* the safe area already leaves air below the island: sit right at its edge, no extra gap */
+  .gd-app.ld-liquid .gd-surround { padding-top: max(11px, calc(var(--safe-top, env(safe-area-inset-top, 0px)) - 4px)); }
   .gd-app .lg-brand { gap: 8px; }
   .gd-app .lg-brand strong.lg-name { display: none; }
   .gd-app .lg-brand strong.lg-hero { display: block; font-family: var(--font-space-grotesk), -apple-system, system-ui, sans-serif; font-weight: 700; font-size: clamp(11px, 3.4vw, 14px); line-height: 1.15; letter-spacing: 0; }
   .gd-app .lg-brand strong.lg-hero span { display: block; }
   .gd-app .lg-actions { gap: 0; }
   .gd-app .lg-btn { inline-size: 40px; }
-  /* content scrolled up must not run through the clock and the Dynamic Island */
-  body::before { content: ""; position: fixed; inset: 0 0 auto 0; block-size: var(--safe-top, env(safe-area-inset-top, 0px)); background: #000; z-index: 60; pointer-events: none; }
-  body:has(.gd-app[data-theme="light"])::before { background: #f5f5f7; }
+  /* no cover over the status area: on scrolling, bar and content slide on underneath the island, uncut */
 }
 
 /* content scrolls underneath the bar … */
