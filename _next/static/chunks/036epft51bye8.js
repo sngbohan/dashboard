@@ -2387,6 +2387,8 @@ html:not([data-intro="play"]) .ap-intro { display: none; }
      scroller of the desktop layout left the bar floating mid-screen, with empty space below it. */
   .gd-app.ld-liquid .gd-stage-wrap .gd-stage-scroll { block-size: auto; overflow: visible; }
   .gd-app.ld-liquid { overflow-x: clip; }
+  /* the scroll-edge veil belongs to the desktop scroller; on page scroll it only lies as a pale fade at the top */
+  .gd-app.ld-liquid .lg-edge { display: none; }
   .gd-app.ld-liquid .gd-surround { padding-top: max(14px, calc(var(--safe-top, env(safe-area-inset-top, 0px)) - 4px)); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .gd-app.ld-liquid .ld-nav { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20; }
   /* Safari zooms into the page when a focused field has text smaller than 16px */
