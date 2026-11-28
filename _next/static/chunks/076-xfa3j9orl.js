@@ -2107,9 +2107,9 @@ html:not([data-intro="play"]) .ap-intro { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .gd-app :is(.fx-folder, .fx-add, .fx-note) { animation: fx-rise .55s cubic-bezier(.34,1.4,.64,1) calc(var(--i, 0) * 70ms) backwards; }
-  .gd-app .fx-folder .fx-back, .gd-app .fx-banner { animation: fx-flow 11s ease-in-out 2 alternate; }
+  .gd-app .fx-folder .fx-back, .gd-app .fx-banner { animation: fx-flow 11s ease-in-out infinite alternate; }
   .gd-app .fx-inside { animation: fx-open .45s cubic-bezier(.2,.9,.3,1) backwards; }
-  .gd-app .fx-empty svg { animation: fx-float 2.8s ease-in-out 3; }
+  .gd-app .fx-empty svg { animation: fx-float 2.8s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .gd-app :is(.fx-sheet, .fx-front, .fx-note, .fx-add) { transition: none; } }
 @keyframes fx-rise { from { opacity: 0; transform: translateY(26px) scale(.94); } }
