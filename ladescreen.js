@@ -7,22 +7,16 @@
  * der echten Seite gelesen.
  *
  * Zum Löschen: diese Datei entfernen und in app/page.tsx die zwei markierten Zeilen.
- * Läuft einmal pro Sitzung; mit /?ladescreen erneut ansehen. Bei „Bewegung reduzieren“ bleibt er aus.
+ * Läuft bei jedem Öffnen und Neuladen. Bei „Bewegung reduzieren“ bleibt er aus.
  */
 (() => {
   "use strict";
 
-  const KEY = "bocus-ladescreen";
   if (location.pathname !== "/dashboard/" || window.self !== window.top || !localStorage.getItem("bocus-github")) return;
-  const again = /[?&]ladescreen\b/.test(location.search);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try {
-    if (!again && sessionStorage.getItem(KEY)) return;
-  } catch {}
   const probe = document.createElement("canvas").getContext("webgl2");
   if (!probe) return;
   probe.getExtension("WEBGL_lose_context")?.loseContext();
-  try { sessionStorage.setItem(KEY, "1"); } catch {}
 
   const LIFT = 0.36;       // so spät nach dem Abflug kommt die Seite zum Vorschein: erst fliegen die Punkte auf ruhigem Grund (s)
   const MIN_WAIT = 1.08;   // so lange steht mindestens das Raster, damit „BOCUS“ fertig geschrieben ist (s)
@@ -656,6 +650,7 @@ html[data-ls]{scrollbar-color:transparent transparent}
     if (ended) return;
     watching = requestAnimationFrame(watch);
     hold();
+    if (document.querySelector(".on-wrap")) return leave();      // Online-Version meldet „nicht erreichbar“: sofort zeigen
     if (sent) {                                                  // verschiebt sich die Seite noch, fliegen die Punkte mit
       const s = sent.at && score(true);
       if (s) send("move", { by: [s.at[0] - sent.at[0], s.at[1] - sent.at[1]] });
